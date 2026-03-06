@@ -1,0 +1,12 @@
+<?php
+namespace App\Filament\Resources\Users\Pages;
+use App\Filament\Resources\Users\UserResource;
+use Filament\Resources\Pages\EditRecord;
+
+
+class EditUsers extends EditRecord
+{
+    protected static string $resource = UserResource::class;
+
+   
+}

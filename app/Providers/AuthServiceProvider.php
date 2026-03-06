@@ -23,6 +23,8 @@ class AuthServiceProvider extends ServiceProvider
         'App\Models\Address' => 'App\Policies\AddressPolicy',
         'App\Models\OrderItem' => 'App\Policies\OrderItemPolicy',
         'App\Models\OrderAddress' => 'App\Policies\OrderAddressPolicy',
+        'App\Models\Role' => 'App\Policies\RolePolicy',
+           
 
 
     ];

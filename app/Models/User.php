@@ -11,12 +11,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Testing\Fluent\Concerns\Has;
 use Laravel\Sanctum\HasApiTokens;
 
 class User extends Authenticatable implements FilamentUser, MustVerifyEmail
 { 
-    use HasFactory, Notifiable, HasApiTokens, HasRoles;
-  
+    use HasFactory, Notifiable, HasRoles;
+  use HasApiTokens;
         /**
         * The attributes that are mass assignable.
         *
@@ -27,6 +28,10 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
             'email',
             'password',
         ];
+         protected $hidden = [
+        'password',
+        'remember_token',
+    ];
         protected $guard_name = 'web';
 
        public function canAccessPanel(Panel $panel): bool

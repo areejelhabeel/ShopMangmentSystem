@@ -13,7 +13,7 @@ class ProductMarginAnalysisChart extends ChartWidget
     protected ?string $heading = 'Product Margin Analysis';
 
     protected static ?int $sort = 7;
-
+protected static bool $isLazy = true;
     protected function getType(): string
     {
         return 'scatter';

@@ -14,6 +14,7 @@ class OrdersYearOverYearChart extends ChartWidget
     protected ?string $heading = 'Orders Year-over-Year';
 
     protected static ?int $sort = 1;
+    protected static bool $isLazy = true;
 
     protected function getType(): string
     {

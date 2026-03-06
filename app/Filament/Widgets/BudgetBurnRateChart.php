@@ -8,6 +8,7 @@ class BudgetBurnRateChart extends ChartWidget
 {
     protected ?string $heading = 'Budget Burn Rate';
 
+protected static bool $isLazy = true;
     protected static ?int $sort = 12;
 
     protected function getType(): string

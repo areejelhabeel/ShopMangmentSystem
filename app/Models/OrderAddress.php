@@ -17,12 +17,15 @@ class OrderAddress extends Model
     protected $table = 'order_addresses';
 
   
-    protected function casts(): array
-    {
-        return [
-            'country' => CountryCode::class,
+    protected  $fillable = [
+            'street',
+            'country' ,
+            'city',
+            'state',
+            'postal_code',
+            
+        
         ];
-    }
 
  
     public function addressable(): MorphTo

@@ -25,11 +25,9 @@ class Category extends Model implements HasMedia
         'description',
         'slug',
         'parent_id',
+        'visiblity',
     ];
-    protected $casts = [
-        'visiblity' => 'boolean',
-    ];
-
+   
    
     public function children(): HasMany
     {

@@ -49,7 +49,7 @@ class PaymentForm
                 ->required(),
 
             Select::make('method')
-              
+              ->enum(PaymentMethod::class)
                 ->options(PaymentMethod::class)
                 ->required(),
 

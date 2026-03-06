@@ -14,10 +14,17 @@ class Payment extends Model
      protected $table = 'payments';
     protected $guarded = [];
     
-   protected $casts = [
-        'currency' => CurrencyCode::class,
-    ];
-
+   protected $fillable = 
+[
+          'order_id',
+          'amount',
+          'currency',
+          'payment_method',
+          'status',
+          'transaction_id',
+          'currency' => CurrencyCode::class,
+          
+];
  public function order():BelongsTo{
     
 return $this->belongsTo(Order::class);

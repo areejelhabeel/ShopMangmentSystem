@@ -24,7 +24,7 @@ class UserResource extends Resource
 
     protected static ?int $navigationSort = 0;
 
-    protected static ?string $slug = 'Dashboord/users';
+    protected static ?string $slug = 'dashboard/users';
     public static function form(Schema $schema): Schema
         {
         return UserForm::configure($schema);

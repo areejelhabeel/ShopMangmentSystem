@@ -32,6 +32,7 @@ class RoleSeeder extends Seeder
             'address',
             'orderitem',
             'orderaddress',
+            'role',
         ];
 
          $actions = [
@@ -95,6 +96,8 @@ class RoleSeeder extends Seeder
         'orderitem.view',
         'orderaddress.view_any',
         'orderaddress.view',
+'role.view_any',
+'role.view',
         ]);
 
         $assistant = Role::findByName('assistant');
@@ -121,6 +124,8 @@ class RoleSeeder extends Seeder
         'orderitem.view',
         'orderaddress.view_any',
         'orderaddress.view',
+'role.view_any',
+'role.view',
     
         ]);
         

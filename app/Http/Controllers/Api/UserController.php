@@ -6,64 +6,71 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Auth;
 
 class UserController extends Controller
 {
-      
-     public function index()
+    // List all users
+    public function index()
     {
-        $users = User::all();
-        return response()->json($users);
+        return response()->json(User::all());
     }
 
-    public function show(User $user)
+    // Show single user
+    public function show($id)
     {
+        return response()->json(User::findOrFail($id));
+    }
+
+    // Create a new user
+     public function store(Request $request)
+    {
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => bcrypt($request->password),
+        ]);
+
         return response()->json($user);
     }
 
 
-    public function store(Request $request)
-    {
-        $data = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6',
-        ]);
+    // Update user
+    
 
-        $data['password'] = Hash::make($data['password']);
+public function update(Request $request, $id)
+{
+    $user = \App\Models\User::findOrFail($id);
 
-        $user = User::create($data);
+    $user->update([
+        'name' => $request->name ?? $user->name,
+        'email' => $request->email ?? $user->email,
+        'password' => $request->password ? bcrypt($request->password) : $user->password,
+    ]);
 
-        return response()->json([
-            'message' => 'User created successfully',
-            'user' => $user
-        ], 201);
-    }
-    public function update(Request $request, User $user)
-    {
-        $data = $request->validate([
-            'name' => 'sometimes|required|string|max:255',
-            'email' => [
-                'sometimes',
-                'required',
-                'email',
-                Rule::unique('users')->ignore($user->id),
-            ],
-            'password' => 'sometimes|nullable|string|min:6',
-        ]);
+    return response()->json([
+        'message' => 'User updated successfully',
+        'user' => $user
+    ]);
+}
 
-        if (!empty($data['password'])) {
-            $data['password'] = Hash::make($data['password']);
-        } else {
-            unset($data['password']);
-        }
 
-        $user->update($data);
 
-        return response()->json([
-            'message' => 'User updated successfully',
-            'user' => $user
-        ]);
-    }
+    // Delete user
+   public function destroy($id)
+{
+    $user = \App\Models\User::findOrFail($id);
+
+    $user->delete();
+
+    return response()->json([
+        'message' => 'User deleted successfully'
+    ]);
+}
+
+
+   
+
 }

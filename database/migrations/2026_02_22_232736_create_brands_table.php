@@ -14,7 +14,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('slug')->unique();
             $table->string('website')->nullable();
-            $table->longText('description')->nullable();
+            $table->text('description')->nullable();
             $table->unsignedSmallInteger('position')->default(0);
             $table->boolean('visiblity')->default(false);
             $table->integer('sort')->nullable();

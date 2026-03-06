@@ -15,6 +15,20 @@ class OrderItem extends Model
 
     protected $table = 'order_items';
 
+    protected $fillable = [
+        'order_id',
+        'product_id',
+        'quantity',
+        'unit_price',
+        'total_price',
+        'qty',
+    ];
+    protected static function booted()
+{
+    static::creating(function ($item) {
+        $item->total_price = $item->qty * $item->unit_price;
+    });
+}
       public function order(): BelongsTo
     {
         return $this->belongsTo(Order::class);

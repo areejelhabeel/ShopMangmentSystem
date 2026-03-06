@@ -4,7 +4,6 @@ namespace App\Models;
 
 use App\Enums\CurrencyCode;
 use App\Enums\OrderStatus;
-use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -31,9 +30,9 @@ class Order extends Model
         'shipping_price',
         'shipping_method',
         'notes',
-    ];
+        'customer_id',
 
-    protected $casts = [
+
         'currency' => CurrencyCode::class,
         'status' => OrderStatus::class,
     ];

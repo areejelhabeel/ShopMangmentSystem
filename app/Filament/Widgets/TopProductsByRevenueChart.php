@@ -15,7 +15,7 @@ class TopProductsByRevenueChart extends ChartWidget
     protected ?string $heading = 'Top Products by Revenue';
 
     protected static ?int $sort = 4;
-
+protected static bool $isLazy = true;
     protected function getType(): string
     {
         return 'bar';

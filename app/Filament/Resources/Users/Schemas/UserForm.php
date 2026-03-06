@@ -15,7 +15,7 @@ class UserForm
         return $schema
             ->components([
             TextInput::make('name')->required()->maxLength(255),
-            TextInput::make('email')->email()->required()->unique(User::class,'email',ignoreRecord: true),
+            TextInput::make('email')->email()->required()->unique(),
           
                 TextInput::make('password')
                     ->password()
@@ -29,29 +29,8 @@ class UserForm
                     ->relationship(
                         name: 'roles',
                         titleAttribute: 'name',
-                        modifyQueryUsing: function ($query) {
+                      
 
-                            $user = Auth::user();
-
-                            if (! $user) {
-                                return $query;
-                            }
-
-                          
-                            if ($user->hasRole('admin')) {
-                                return $query;
-                            }
-
-                            if ($user->hasRole('manager')) {
-                                return $query->where('name', 'assistant');
-                            }
-
-                            if ($user->hasRole('assistant')) {
-                                return $query->whereRaw('1 = 0');
-                            }
-
-                            return $query;
-                        }
                     )
                     ->preload()
                     ->searchable()

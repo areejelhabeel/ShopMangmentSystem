@@ -17,7 +17,7 @@ class ShopKpisStats extends BaseWidget
     use InteractsWithPageFilters;
 
     protected static ?int $sort = 0;
-
+protected static bool $isLazy = true;
     protected function getStats(): array
     {
         $startDate = filled($this->pageFilters['startDate'] ?? null)

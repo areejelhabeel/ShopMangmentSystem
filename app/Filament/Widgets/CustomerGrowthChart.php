@@ -14,6 +14,7 @@ class CustomerGrowthChart extends ChartWidget
     protected ?string $heading = 'Customer Growth';
 
     protected static ?int $sort = 2;
+    protected static bool $isLazy = true;
 
     protected function getType(): string
     {
